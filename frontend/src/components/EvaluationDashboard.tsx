@@ -147,7 +147,7 @@ export default function EvaluationDashboard({ isConnected, onTestInConsole }: Ev
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--s-200)' }}>
             <span className="status-tag">
-              <span className="dot" style={{ background: '#D4D4D8' }} />
+              <span className="dot" style={{ background: '#C5C2B8' }} />
               <span>Baseline</span>
             </span>
             <span className="status-tag">
@@ -157,7 +157,7 @@ export default function EvaluationDashboard({ isConnected, onTestInConsole }: Ev
             <button
               type="button"
               className="btn-secondary"
-              style={{ minHeight: 32, padding: '4px 12px', fontSize: 12 }}
+              style={{ minHeight: 34, padding: '4px 12px', fontSize: 12 }}
               onClick={fetchData}
               disabled={loading}
             >
@@ -178,12 +178,12 @@ export default function EvaluationDashboard({ isConnected, onTestInConsole }: Ev
               const y = 210 - (tick / 0.85) * 180;
               return (
                 <g key={tick}>
-                  <line x1={48} y1={y} x2={780} y2={y} stroke="rgba(24,24,27,0.08)" strokeWidth={1} />
+                  <line x1={48} y1={y} x2={780} y2={y} stroke="rgba(22,24,22,0.08)" strokeWidth={1} />
                   <text
                     x={38}
                     y={y + 4}
                     textAnchor="end"
-                    fill="#71717A"
+                    fill="#636964"
                     fontSize={12}
                     fontFamily="var(--font-mono), monospace"
                   >
@@ -207,13 +207,13 @@ export default function EvaluationDashboard({ isConnected, onTestInConsole }: Ev
                     width={26}
                     height={Math.max(baseH, 2)}
                     rx={4}
-                    fill="#D4D4D8"
+                    fill="#C5C2B8"
                   />
                   <text
                     x={centerX - 17}
                     y={210 - baseH - 6}
                     textAnchor="middle"
-                    fill="#71717A"
+                    fill="#636964"
                     fontSize={12}
                     fontFamily="var(--font-mono), monospace"
                   >
@@ -226,13 +226,13 @@ export default function EvaluationDashboard({ isConnected, onTestInConsole }: Ev
                     width={26}
                     height={Math.max(fiveH, 2)}
                     rx={4}
-                    fill="#2563EB"
+                    fill="#0F766E"
                   />
                   <text
                     x={centerX + 17}
                     y={210 - fiveH - 6}
                     textAnchor="middle"
-                    fill="#2563EB"
+                    fill="#0F766E"
                     fontSize={12}
                     fontFamily="var(--font-mono), monospace"
                   >
@@ -243,7 +243,7 @@ export default function EvaluationDashboard({ isConnected, onTestInConsole }: Ev
                     x={centerX}
                     y={236}
                     textAnchor="middle"
-                    fill="#52525B"
+                    fill="#474D48"
                     fontSize={12}
                     fontFamily="var(--font-sans), sans-serif"
                   >
@@ -341,8 +341,15 @@ export default function EvaluationDashboard({ isConnected, onTestInConsole }: Ev
                 return (
                   <tr
                     key={item.id}
+                    tabIndex={0}
                     className={`row-selectable ${isSelected ? 'row-selected' : ''}`}
                     onClick={() => setSelectedItem(item)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedItem(item);
+                      }
+                    }}
                   >
                     <td className="mono tabular">{item.id}</td>
                     <td style={{ color: 'var(--text-secondary)' }}>{formatCategoryLabel(item.category)}</td>

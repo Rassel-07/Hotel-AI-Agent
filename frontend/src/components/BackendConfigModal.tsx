@@ -84,7 +84,7 @@ export default function BackendConfigModal({ isOpen, onClose, onConnected }: Bac
             onClick={onClose}
             aria-label="Close"
             className="btn-secondary"
-            style={{ width: 32, minHeight: 32, padding: 0 }}
+            style={{ width: 40, minHeight: 40, padding: 0 }}
           >
             <X size={16} strokeWidth={1.5} />
           </button>

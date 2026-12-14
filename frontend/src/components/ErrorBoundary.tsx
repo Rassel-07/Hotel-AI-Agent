@@ -41,59 +41,62 @@ export default class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div style={{
-          minHeight: '60vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '24px',
-        }}>
-          <div className="glass-panel" style={{
-            maxWidth: '560px',
-            width: '100%',
-            textAlign: 'center',
-            padding: '40px 24px',
-            border: '1px solid var(--fail-border)',
-            background: 'var(--bg-surface)',
-          }}>
-            <AlertTriangle size={42} color="var(--fail-red)" style={{ marginBottom: 16 }} />
-            <h3 style={{
-              fontFamily: 'var(--font-serif)',
-              fontSize: '1.4rem',
-              color: 'var(--text-primary)',
-              marginBottom: 10,
-            }}>
+        <div
+          style={{
+            minHeight: '60vh',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '24px',
+          }}
+        >
+          <div
+            className="card-panel"
+            style={{
+              maxWidth: '520px',
+              width: '100%',
+              textAlign: 'center',
+              padding: '40px 24px',
+              borderColor: 'var(--negative-border)',
+            }}
+          >
+            <AlertTriangle
+              size={38}
+              color="var(--negative)"
+              strokeWidth={1.75}
+              style={{ marginBottom: 16 }}
+            />
+            <h3 className="title-1" style={{ marginBottom: 10 }}>
               Something went wrong
             </h3>
-            <p style={{
-              color: 'var(--text-secondary)',
-              fontSize: '0.9rem',
-              lineHeight: 1.6,
-              marginBottom: 24,
-            }}>
-              An unexpected interface error occurred during execution. Diagnostic telemetry has been recorded.
+            <p
+              className="body-6"
+              style={{
+                color: 'var(--text-secondary)',
+                marginBottom: 24,
+              }}
+            >
+              An unexpected interface error occurred during execution. Diagnostic telemetry has been
+              recorded.
             </p>
             {this.state.error?.message && (
-              <pre style={{
-                background: 'var(--bg-subtle)',
-                padding: '12px 14px',
-                borderRadius: 'var(--radius-sm)',
-                fontSize: '0.8rem',
-                color: 'var(--fail-red)',
-                textAlign: 'left',
-                overflowX: 'auto',
-                marginBottom: 24,
-                fontFamily: 'var(--font-mono)',
-              }}>
+              <pre
+                className="code-block"
+                style={{
+                  color: 'var(--negative)',
+                  textAlign: 'left',
+                  marginBottom: 24,
+                }}
+              >
                 {this.state.error.message}
               </pre>
             )}
             <button
+              type="button"
               className="btn-primary"
               onClick={this.handleReload}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
             >
-              <RefreshCw size={16} />
+              <RefreshCw size={16} strokeWidth={1.75} />
               <span>Reload Application</span>
             </button>
           </div>

@@ -119,7 +119,7 @@ export default function KnowledgeGraphViewer({ isConnected }: KnowledgeGraphView
                   </span>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--s-100)', marginBottom: 'var(--s-100)' }}>
+                <div className="hotel-stats-row">
                   <div>
                     <div className="caption-5" style={{ color: 'var(--text-muted)' }}>Bookings</div>
                     <div className="mono tabular title-3">

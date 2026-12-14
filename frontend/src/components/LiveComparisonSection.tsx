@@ -139,7 +139,10 @@ export default function LiveComparisonSection({ data, modeLabel, loading = false
 
       {/* Side by Side Diff Ledger */}
       <div className="diff-grid">
-        <article className="card-panel" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s-200)' }}>
+        <article
+          className={`card-panel ${!baselinePassed ? 'card-panel-warn' : ''}`}
+          style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s-200)' }}
+        >
           <div className="section-head" style={{ marginBottom: 0 }}>
             <div>
               <h2 className="title-3">Unassisted baseline</h2>
@@ -166,7 +169,10 @@ export default function LiveComparisonSection({ data, modeLabel, loading = false
           )}
         </article>
 
-        <article className="card-panel" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s-200)' }}>
+        <article
+          className="card-panel card-panel-grounded"
+          style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s-200)' }}
+        >
           <div className="section-head" style={{ marginBottom: 0 }}>
             <div>
               <h2 className="title-3">5in1 grounded output</h2>
@@ -215,9 +221,11 @@ export default function LiveComparisonSection({ data, modeLabel, loading = false
       <div className="card-panel" style={{ padding: 'var(--s-200)' }}>
         <button
           type="button"
+          aria-expanded={showRaw}
           onClick={() => setShowRaw(!showRaw)}
           style={{
             width: '100%',
+            minHeight: 36,
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',

@@ -57,10 +57,10 @@ export default function Header({
             <span
               className="mono caption-4"
               style={{
-                width: 24,
-                height: 24,
+                width: 26,
+                height: 26,
                 borderRadius: 'var(--r-sm)',
-                background: 'var(--text-primary)',
+                background: 'var(--accent)',
                 color: '#FFFFFF',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -69,7 +69,7 @@ export default function Header({
             >
               5
             </span>
-            <span>Hotel Agent</span>
+            <span>5in1 Hotel Agent</span>
           </a>
 
           <nav className="nav-links" aria-label="Primary">
@@ -89,7 +89,7 @@ export default function Header({
             })}
           </nav>
 
-          <div className="nav-desktop-action" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div className="nav-desktop-action">
             <button
               type="button"
               className="btn-secondary"

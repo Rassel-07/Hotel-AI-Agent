@@ -115,8 +115,15 @@ export default function AblationMatrix({ isConnected }: AblationMatrixProps) {
                 return (
                   <tr
                     key={row.configuration}
+                    tabIndex={0}
                     className={`row-selectable ${isSelected ? 'row-selected' : ''}`}
                     onClick={() => setSelectedConfig(row.configuration)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedConfig(row.configuration);
+                      }
+                    }}
                   >
                     <td style={{ fontWeight: isFull ? 500 : 400, color: isFull ? 'var(--accent)' : 'var(--text-primary)' }}>
                       {row.configuration}
@@ -154,7 +161,7 @@ export default function AblationMatrix({ isConnected }: AblationMatrixProps) {
                       style={{
                         height: '100%',
                         width: `${row.mean_expected_behavior_pct}%`,
-                        background: isFull ? 'var(--accent)' : '#A1A1AA',
+                        background: isFull ? 'var(--accent)' : '#C5C2B8',
                         borderRadius: 3,
                       }}
                     />
@@ -179,7 +186,7 @@ export default function AblationMatrix({ isConnected }: AblationMatrixProps) {
                       style={{
                         height: '100%',
                         width: `${Math.min((row.mean_HRS / 0.35) * 100, 100)}%`,
-                        background: isFull ? 'var(--accent)' : '#A1A1AA',
+                        background: isFull ? 'var(--accent)' : '#C5C2B8',
                         borderRadius: 3,
                       }}
                     />
